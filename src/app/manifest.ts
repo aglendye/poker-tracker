@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Poker Tracker",
-    short_name: "Poker",
+    name: "TAJ Poker",
+    short_name: "TAJ Poker",
     description: "Private tracker for home poker games.",
     start_url: "/",
     scope: "/",

@@ -13,7 +13,7 @@ export default async function LoginPage() {
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">♠</span>
           <div>
-            <h1>Poker Tracker</h1>
+            <h1>TAJ Poker</h1>
             <div className="sub">Admins only</div>
           </div>
         </div>

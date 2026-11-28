@@ -49,7 +49,7 @@ export function Sidebar({ username }: { username: string }) {
     <aside className="sidebar">
       <Link href="/" className="sidebar-brand">
         <span className="brand-mark small" aria-hidden="true">♠</span>
-        <span>Poker Tracker</span>
+        <span>TAJ Poker</span>
       </Link>
       <Link href="/sessions/new" className="btn red block sidebar-cta">
         + Start session

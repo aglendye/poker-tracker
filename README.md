@@ -1,4 +1,4 @@
-# Poker Tracker
+# TAJ Poker
 
 Private, login-only app for running home poker games: players, sessions, buy-ins, cash-outs, and each player's running balance against the bank. Spec: [SPEC.md](SPEC.md).
 
