@@ -23,7 +23,7 @@ export default async function EditPaymentPage({ params }: { params: Promise<{ id
   if (!row) notFound();
   const p = row.pay;
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back={`/players/${p.playerId}`} title="Edit payment" sub={row.name} />
       <PaymentForm
         action={updatePaymentAction}

@@ -48,6 +48,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         }
       />
 
+      <div className="split">
+      <aside className="stack">
       <div className="panel gold" style={{ textAlign: "center" }}>
         <div className="sub">{balance === 0 ? "All square" : balance > 0 ? "The bank owes them" : "They owe the bank"}</div>
         <div style={{ fontSize: 44, marginTop: 4 }}>
@@ -63,6 +65,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           Bank paid them
         </Link>
       </div>
+      </aside>
+      <div className="stack" style={{ gap: 18 }}>
 
       <section className="section">
         <h2>Ledger</h2>
@@ -97,6 +101,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           </div>
         </section>
       )}
+      </div>
+      </div>
     </main>
   );
 }

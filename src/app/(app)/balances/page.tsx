@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getBalances, summarizeBalances } from "@/lib/queries";
 import { fmt } from "@/lib/money";
-import { Chip, Money, balanceLabel } from "@/components/ui";
+import { Chip, Money, PageHead, balanceLabel } from "@/components/ui";
 
 export const metadata = { title: "Balances" };
 
@@ -15,10 +15,7 @@ export default async function BalancesPage() {
 
   return (
     <main className="page">
-      <header className="page-head">
-        <h1>Balances</h1>
-        <div className="sub">Everyone with money outstanding against the bank.</div>
-      </header>
+      <PageHead title="Balances" sub="Everyone with money outstanding against the bank." />
 
       <div className="panel gold grid3">
         <div className="stat">
@@ -40,7 +37,8 @@ export default async function BalancesPage() {
       {rows.length === 0 ? (
         <div className="empty">All square. Nobody owes anything.</div>
       ) : (
-        <div className="list">
+        <>
+        <div className="list grid-md mob-only">
           {rows.map((p, i) => (
             <div key={p.id} className="card">
               <Chip name={p.displayName} i={i} />
@@ -55,6 +53,42 @@ export default async function BalancesPage() {
             </div>
           ))}
         </div>
+        <div className="table-wrap desk-only">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Status</th>
+                <th className="r">Balance</th>
+                <th className="r" />
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((p, i) => (
+                <tr key={p.id}>
+                  <td>
+                    <Link href={`/players/${p.id}`} className="name-cell row-link">
+                      <Chip name={p.displayName} i={i} />
+                      {p.displayName}
+                    </Link>
+                  </td>
+                  <td className="sub-ink">{p.balance < 0 ? "Owes the bank" : "Bank owes them"}</td>
+                  <td className="r">
+                    <Money cents={p.balance} />
+                  </td>
+                  <td>
+                    <div className="actions">
+                      <Link href={`/players/${p.id}/pay?returnTo=/balances`} className="btn small outline-ink">
+                        {p.balance < 0 ? "Collect" : "Pay out"}
+                      </Link>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        </>
       )}
 
       {bank && bank.balance !== 0 && (

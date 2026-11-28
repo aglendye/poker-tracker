@@ -38,17 +38,20 @@ export function StatusBadge({ status }: { status: "open" | "closed" | "closed_wi
   return <span className="badge closed">Closed</span>;
 }
 
+/** Phone: back + actions on top, title below. Desktop: back · title · actions on one row. */
 export function PageHead({ back, title, sub, right }: { back?: string; title: string; sub?: ReactNode; right?: ReactNode }) {
   return (
-    <header className="page-head">
-      {(back || right) && (
-        <div className="row between">
-          {back ? <BackLink href={back} /> : <span />}
-          {right}
+    <header className="page-head ph">
+      {back && (
+        <div className="ph-back">
+          <BackLink href={back} />
         </div>
       )}
-      <h1>{title}</h1>
-      {sub && <div className="sub">{sub}</div>}
+      <div className="ph-title">
+        <h1>{title}</h1>
+        {sub && <div className="sub">{sub}</div>}
+      </div>
+      {right && <div className="ph-right">{right}</div>}
     </header>
   );
 }

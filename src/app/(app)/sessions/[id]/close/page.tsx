@@ -17,7 +17,7 @@ export default async function ClosePage({ params }: { params: Promise<{ id: stri
   const clean = d.warnings.length === 0;
 
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back={`/sessions/${id}`} title="Close session" sub={d.session.sessionName} />
 
       <div className="panel gold grid3">

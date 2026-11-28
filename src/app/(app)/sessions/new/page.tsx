@@ -11,7 +11,7 @@ export default async function NewSessionPage() {
   await requireUser();
   const gameTypes = await listGameTypes();
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back="/sessions" title="Start a session" />
       {gameTypes.length === 0 ? (
         <div className="empty">

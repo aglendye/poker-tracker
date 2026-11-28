@@ -8,7 +8,7 @@ export const metadata = { title: "New player" };
 export default async function NewPlayerPage() {
   await requireUser();
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back="/players" title="New player" />
       <PlayerForm action={createPlayerAction} submit="Add player" />
     </main>

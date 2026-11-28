@@ -37,7 +37,7 @@ export default async function PayPage({
   const returnTo = sp.returnTo?.startsWith("/") && !sp.returnTo.startsWith("//") ? sp.returnTo : undefined;
 
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead
         back={returnTo ?? `/players/${id}`}
         title="Record payment"

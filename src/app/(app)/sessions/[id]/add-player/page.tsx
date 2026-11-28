@@ -17,7 +17,7 @@ export default async function AddPlayerPage({ params }: { params: Promise<{ id: 
   const available = all.filter((p) => !seated.has(p.id));
 
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back={`/sessions/${id}`} title="Add player" sub={d.session.sessionName} />
       <PlayerPicker sessionId={id} players={available} />
 

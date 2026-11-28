@@ -26,7 +26,7 @@ export default async function CashOutPage({
   if (!chosen) {
     const seated = d.players.filter((p) => p.cashOut == null);
     return (
-      <main className="page">
+      <main className="page narrow">
         <PageHead back={`/sessions/${id}`} title="Cash out: who?" />
         {seated.length === 0 ? (
           <div className="empty">Everyone has cashed out.</div>
@@ -53,7 +53,7 @@ export default async function CashOutPage({
   const remainder = others.length === 0 ? d.pot.onTable + (chosen.cashOut ?? 0) : null;
 
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead
         back={`/sessions/${id}/cashout`}
         title={`${chosen.displayName} — cash out`}

@@ -24,7 +24,7 @@ export default async function EditSessionPage({ params }: { params: Promise<{ id
   const types = gameTypes.some((g) => g.id === s.gameTypeId) ? gameTypes : [{ id: s.gameTypeId, name: s.gameTypeName }, ...gameTypes];
 
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back={`/sessions/${id}`} title="Edit session" />
       <SessionForm
         action={updateSessionAction}

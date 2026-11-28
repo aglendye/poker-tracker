@@ -15,6 +15,7 @@ import { db, schema } from "@/lib/db";
 import { getBankPlayerId, listGameTypes, listPlayers } from "@/lib/queries";
 import { fmtDateTime } from "@/lib/format";
 import { ActionForm, ConfirmSubmit, SubmitButton } from "@/components/forms";
+import { PageHead } from "@/components/ui";
 
 export const metadata = { title: "Settings" };
 
@@ -33,11 +34,9 @@ export default async function SettingsPage() {
 
   return (
     <main className="page">
-      <header className="page-head">
-        <h1>Settings</h1>
-        <div className="sub">Signed in as {me.username}</div>
-      </header>
+      <PageHead title="Settings" sub={`Signed in as ${me.username}`} />
 
+      <div className="settings-grid stack" style={{ gap: 22 }}>
       <section className="section">
         <h2>The bank</h2>
         <div className="panel">
@@ -165,7 +164,9 @@ export default async function SettingsPage() {
         </details>
       </section>
 
-      <form action={logoutAction}>
+      </div>
+
+      <form action={logoutAction} className="mob-only">
         <SubmitButton className="btn block" pendingText="Signing out…">
           Sign out
         </SubmitButton>

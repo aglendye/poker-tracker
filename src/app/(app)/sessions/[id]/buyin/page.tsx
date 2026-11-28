@@ -26,7 +26,7 @@ export default async function BuyInPage({
   if (!chosen) {
     const seated = d.players.filter((p) => p.cashOut == null);
     return (
-      <main className="page">
+      <main className="page narrow">
         <PageHead back={`/sessions/${id}`} title="Buy-in: who?" />
         {seated.length === 0 ? (
           <div className="empty">
@@ -57,7 +57,7 @@ export default async function BuyInPage({
 
   const last = chosen.buyIns.at(-1)?.amount ?? d.players.flatMap((p) => p.buyIns).at(-1)?.amount;
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead
         back={`/sessions/${id}/buyin`}
         title={`${chosen.displayName} — buy-in #${chosen.buyIns.length + 1}`}

@@ -1,12 +1,13 @@
-import { TabBar } from "@/components/tabbar";
+import { Sidebar, TabBar } from "@/components/nav";
 import { requireUser } from "@/lib/auth";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  await requireUser();
+  const me = await requireUser();
   return (
-    <>
-      {children}
+    <div className="shell">
+      <Sidebar username={me.username} />
+      <div className="shell-main">{children}</div>
       <TabBar />
-    </>
+    </div>
   );
 }

@@ -36,6 +36,8 @@ export default async function SessionPlayerPage({ params }: { params: Promise<{ 
         }
       />
 
+      <div className="split">
+      <aside className="stack">
       <div className="panel gold grid3">
         <div className="stat">
           <span className="label">Bought in</span>
@@ -59,6 +61,8 @@ export default async function SessionPlayerPage({ params }: { params: Promise<{ 
           {p.cashOut == null ? "Cash out" : "Edit cash-out"}
         </Link>
       </div>
+      </aside>
+      <div className="stack" style={{ gap: 18 }}>
 
       {p.cashOut != null && (
         <section className="section">
@@ -131,6 +135,8 @@ export default async function SessionPlayerPage({ params }: { params: Promise<{ 
           <ConfirmSubmit label={`Remove ${p.displayName} from this session`} />
         </form>
       )}
+      </div>
+      </div>
     </main>
   );
 }

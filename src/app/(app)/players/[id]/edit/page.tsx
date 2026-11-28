@@ -20,7 +20,7 @@ export default async function EditPlayerPage({ params }: { params: Promise<{ id:
     .catch(() => []);
   if (!p) notFound();
   return (
-    <main className="page">
+    <main className="page narrow">
       <PageHead back={`/players/${id}`} title={`Edit ${p.displayName}`} />
       <PlayerForm action={updatePlayerAction} initial={p} submit="Save changes" />
       <form action={deactivatePlayerAction}>
