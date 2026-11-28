@@ -1,4 +1,6 @@
-# Poker Tracker — Specification
+# TAJ Poker — Specification
+
+(Originally "Poker Tracker"; renamed to TAJ Poker on 2026-11-28.)
 
 A private, login-only web app for a small group of admins to run home poker games: track players, sessions, buy-ins, cash-outs, and a running balance per player against a single bank.
 
@@ -193,7 +195,7 @@ Adam chose **A · Felt Room** from three mock directions (Felt Room, Night Ledge
 ---
 
 ## 8. Build and deployment (v1)
-- **Live:** https://poker-tracker-cyan-phi.vercel.app (Vercel project `poker-tracker`, auto-deploys from `main`).
+- **Live:** https://taj-poker.vercel.app (also https://poker-tracker-cyan-phi.vercel.app; Vercel project `poker-tracker`, auto-deploys from `main`).
 - **Code:** GitHub `aglendye/poker-tracker` (private); copy in the Desktop `Poker Tracker` folder.
 - **Database:** Neon project `poker-tracker` (`damp-feather-99302403`), schema from `drizzle/0000_init.sql`.
 - **First admin:** one-time `/setup?token=…` screen (token in Vercel env `SETUP_TOKEN`); 404 once any admin exists.
