@@ -2,7 +2,7 @@
 
 A private, login-only web app for a small group of admins to run home poker games: track players, sessions, buy-ins, cash-outs, and a running balance per player against a single bank.
 
-Status: requirements agreed 2026-11-28. Visual design not yet chosen (see §7).
+Status: v1 built and deployed 2026-11-28 (see §8). Visual design: Felt Room (§7).
 
 ---
 
@@ -187,5 +187,15 @@ Your original `buy_in_type` and `buy_in_type` table are **removed**: payment met
 
 ---
 
-## 7. Open item: visual design
-Adam is leaning toward a **poker-themed** look (dark felt green, card-room feel, chip-coloured accents, still readable). Before building the UI, produce **several distinct mock directions** for him to choose from, including at least one poker-themed and one clean or utilitarian option.
+## 7. Visual design (decided)
+Adam chose **A · Felt Room** from three mock directions (Felt Room, Night Ledger, Daylight): dark felt-green background, cream player cards, red/gold chip-coloured buttons, Fraunces serif headings over Inter. Money on felt uses mint (+) / coral (−); on cream, deep green / deep red, always with a sign.
+
+---
+
+## 8. Build and deployment (v1)
+- **Live:** https://poker-tracker-cyan-phi.vercel.app (Vercel project `poker-tracker`, auto-deploys from `main`).
+- **Code:** GitHub `aglendye/poker-tracker` (private); copy in the Desktop `Poker Tracker` folder.
+- **Database:** Neon project `poker-tracker` (`damp-feather-99302403`), schema from `drizzle/0000_init.sql`.
+- **First admin:** one-time `/setup?token=…` screen (token in Vercel env `SETUP_TOKEN`); 404 once any admin exists.
+- **Installable:** web app manifest + Apple touch icon; Add to Home Screen on iPhone/iPad.
+- Implementation choices beyond the spec: per-IP login throttle (20 failures / 15 min) on top of per-account lockout; editing a closed session re-derives `closed` vs `closed_with_warnings`; cash-out of the last player pre-fills the pot remainder; "Undo cash-out" for players who return to the table.
